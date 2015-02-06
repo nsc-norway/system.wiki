@@ -4,6 +4,8 @@ The VM-based LIMS servers are backed up by the central UiO system.
 * sandbox-lims.sequencing.uio.no
 
 ## File-based backup
+Filesystem backups are coordinated with restore@usit.uio.no.
+
 All of `/opt/gls/clarity` is added to the backup. 
 
 To confirm that something is backed up, run this command:
@@ -15,4 +17,6 @@ To confirm that something is backed up, run this command:
 ## Database backup
 Direct backup of the directory `/var/lib/pgsql` is disabled. These will be inconsistent anyway, because the backup tool doesn't take all files at exactly the same time.
 
-To take backups, we use a SQL dump.
+To take backups, we use an SQL dump. The setup is described in `backup/set-up-database-backup.sh`. This creates a cron job which runs a script which we install in `/usr/local/bin/sql-dump.sh`. The script itself should be run as the `postgres` user (database superuser), and will dump all SQL data into `/var/local/backup`. 
+
+If there is an issue, we will get an email.
