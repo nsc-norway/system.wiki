@@ -19,4 +19,4 @@ Direct backup of the directory `/var/lib/pgsql` is disabled. These will be incon
 
 To take backups, we use an SQL dump. The setup is described in `backup/set-up-database-backup.sh`. This creates a cron job which runs a script which we install in `/usr/local/bin/sql-dump.sh`. The script itself should be run as the `postgres` user (database superuser), and will dump all SQL data into `/var/local/backup`. 
 
-If there is an issue, we will get an email.
+If there is an issue, we will get an email from cron, but only if the root email is set up correctly (see: [Setup](Setup) ).
