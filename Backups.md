@@ -9,6 +9,7 @@ Filesystem backups are coordinated with restore@usit.uio.no.
 All of `/opt/gls/clarity` is added to the backup. 
 
 To confirm that something is backed up, run this command:
+
     sudo dsmc q backup -subdir=yes /opt/gls/clarity/
 
 (can also remove -subdir=yes to not show the entire tree)
