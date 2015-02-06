@@ -13,5 +13,5 @@ To confirm that something is backed up, run this command:
 
 
 ## Database backup
-Direct backups of the database in `/var/lib/pgsql` is disabled, as these will be inconsistent, because the backup tool doesn't take all files at exactly the same time.
+Direct backups of the database in `/var/lib/pgsql` is disabled. These will be inconsistent anyway, because the backup tool doesn't take all files at exactly the same time.
 
