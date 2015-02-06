@@ -1,4 +1,4 @@
-The VM-based LIMS servers are backed up by the central UiO system.
+The LIMS servers on the UiO network are backed up by the central UiO system.
 
 * cees-lims.sequencing.uio.no
 * sandbox-lims.sequencing.uio.no
