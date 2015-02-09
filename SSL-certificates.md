@@ -12,7 +12,7 @@ Copy the .key into `/etc/pki/tls/private`. It should only be readable by root. (
 
 As described in the UiO document, back up the private key, but encrypt it before it goes off the system. Use a really strong password, as it has to protect against an offline attack. Currently, encrypted backups are stored on Marius's computer.
 
-After you get the .crt files, place the certificate file in `/etc/pki/tls/certs`.
+After you get the .crt files from USIT, place them in `/etc/pki/tls/certs`. This includes the signed host certificate and a `terena.pem` which contains the CA certificate.
 
 ***
 
@@ -20,8 +20,10 @@ Then set up an SSL proxy. This is described on the Genologics support page, but 
 
 * https://genologics.zendesk.com/entries/63124229-Clarity-LIMS-Installation-Procedure#ssl-proxy
 
-1. Use the Genologics clarity.conf file, but fix this first:
+Install the mod_ssl yum package, this is not installed by default. Use the Genologics clarity.conf file, but fix this first:
 
-Before # Redirect to https there should be a closing tag, `</VirtualHost>`. 
+Before "# Redirect to https" there should be a closing tag, `</VirtualHost>`. 
 
-Set the path to the certificates correctly. Your
+As stated in the Genologics document, place the config file in `/etc/httpd/conf.d`. 
+
+Set the path to the certificates correctly in the file, and set the hostname. The path to the private key and server certificate are the same as where the .key and .crt files were saved. For SSLCertificateChainFile, use `terena.pem` that was received with the UiO certificates.
