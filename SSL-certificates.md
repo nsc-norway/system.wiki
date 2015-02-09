@@ -20,7 +20,9 @@ Then set up an SSL proxy. This is described on the Genologics support page, but 
 
 * https://genologics.zendesk.com/entries/63124229-Clarity-LIMS-Installation-Procedure#ssl-proxy
 
-Install the mod_ssl yum package, this is not installed by default. Use the Genologics clarity.conf file, but fix this first:
+First make the changes to the file `/opt/gls/clarity/jboss-4.2.3.GA/server/default/deploy/jboss-web.deployer/server.xml_sslsocket`.
+
+Install the mod_ssl yum package, this is not installed by default. Use the Genologics clarity.conf file for apache, but fix this first:
 
 Before "# Redirect to https" there should be a closing tag, `</VirtualHost>`. 
 
