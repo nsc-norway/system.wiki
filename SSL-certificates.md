@@ -22,10 +22,8 @@ Then set up an SSL proxy. This is described on the Genologics support page, but 
 
 First make the changes to the file `/opt/gls/clarity/jboss-4.2.3.GA/server/default/deploy/jboss-web.deployer/server.xml_sslsocket`.
 
-Install the mod_ssl yum package, this is not installed by default. Use the Genologics clarity.conf file for apache, but fix this first:
-
-Before "# Redirect to https" there should be a closing tag, `</VirtualHost>`. 
+Then install the mod_ssl yum package, as this is not installed by default. Use the Genologics clarity.conf file for apache, but fix this first: Before "# Redirect to https" there should be a closing tag, `</VirtualHost>`. 
 
 As stated in the Genologics document, place the config file in `/etc/httpd/conf.d`. 
 
-Set the path to the certificates correctly in the file, and set the hostname. The path to the private key and server certificate are the same as where the .key and .crt files were saved. For SSLCertificateChainFile, use `terena.pem` that was received with the UiO certificates.
+Set the path to the certificates correctly in the file, and set the hostname. The path to the private key and server certificate are the same as where the .key and host .crt files were saved. For SSLCertificateChainFile, use `terena.pem` that was received with the UiO certificates.
