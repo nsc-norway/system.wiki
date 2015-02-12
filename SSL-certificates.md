@@ -70,3 +70,9 @@ Now restart apache and jboss and confirm that the page loads using https://<host
     sudo /etc/init.d/jboss restart
 
 Make sure apache is set to start on reboot: `sudo chkconfig httpd on`.
+
+
+***
+It's also possible to set a cert for the actual jboss service at port 8443, not just the proxy at 443. I never even tried this because:
+* Using the java `keytool` is hard and error-prone
+* The cert would probably not be valid for port 8443 anyway -- in my experience it's only valid for 443 (or any single port). 
