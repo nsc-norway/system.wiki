@@ -93,7 +93,12 @@ You will probably get an email from UiO reminding you to renew. Then follow the 
 
 (if generating a new key, it will already be on the server, and should never leave it in un-encrypted form).
 
-Replace the old .crt and maybe .key files with the new ones (give them exactly the same name). Then run `sudo restorecon -R /etc/pki/tls` to set the right SELinux contexts. Then restart `httpd` and `jboss` and confirm that it works.
+Replace the old .crt and maybe .key files with the new ones (give them exactly the same name).
+* Server certificate: `certs/<hostname>.crt`
+* Certificate chain: `certs/uio-chain.crt`
+* Key: `private/<hostname>.key`
+
+Then run `sudo restorecon -R /etc/pki/tls` to set the right SELinux contexts. Then restart `httpd` and `jboss` and confirm that it works.
 
 
 
