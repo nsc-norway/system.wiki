@@ -12,7 +12,7 @@ Copy the .key into `/etc/pki/tls/private`. It should only be readable by root. (
 
 As described in the UiO document, back up the private key, but encrypt it before it goes off the system. Use a really strong password, as it has to protect against an offline attack. Currently, encrypted backups are stored on Marius's computer.
 
-After you get the .crt files from USIT, place them in `/etc/pki/tls/certs`. This includes the signed host certificate and the CA chain. Rename these to chain.crt and <hostname>.crt (not required, but good to have a less specific name when renewing certs).
+After you get the .crt files from USIT, place them in `/etc/pki/tls/certs`. This includes the signed host certificate and the CA chain. Rename these to uio-chain.crt and <hostname>.crt (not required, but good to have a less specific name when renewing certs).
 
 ***
 
