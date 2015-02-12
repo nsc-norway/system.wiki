@@ -100,6 +100,6 @@ Replace the old .crt and maybe .key files with the new ones (give them exactly t
 
 Then run `sudo restorecon -R /etc/pki/tls` to set the right SELinux contexts. Then restart `httpd` and `jboss` and confirm that it works.
 
-
+(On the closed network, renewal is handled automatically by the certmonger daemon)
 
 
