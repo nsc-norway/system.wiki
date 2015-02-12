@@ -28,6 +28,39 @@ As stated in the Genologics document, place the config file in `/etc/httpd/conf.
 
 Set the path to the certificates correctly in the file, and set the hostname. The path to the private key and server certificate are the same as where the .key and host .crt files were saved. The server certificate and the SSLCertificateChainFile are the files that were returned in the email from USIT/UNINETT.
 
+Configure apache to use these certs by adding `/etc/httpd/conf.d/clarity.conf`:
+
+        #Configuration for Clarity LIMS with Apache Proxy and SSL
+
+        <VirtualHost cees-lims.sequencing.uio.no:443>
+        ServerName cees-lims.sequencing.uio.no
+        SSLEngine on
+        SSLProxyEngine on
+        SSLCertificateFile /etc/pki/tls/certs/cees-lims.sequencing.uio.no.crt
+        SSLCertificateKeyFile /etc/pki/tls/private/cees-lims.sequencing.uio.no.key
+        SSLCertificateChainFile /etc/pki/tls/certs/uio-chain.crt
+        ProxyPass /clarity https://cees-lims.sequencing.uio.no:8443/clarity
+        ProxyPassReverse /clarity https://cees-lims.sequencing.uio.no:8443/clarity
+        ProxyPass /glsstatic https://cees-lims.sequencing.uio.no:8443/glsstatic
+        ProxyPassReverse /glsstatic https://cees-lims.sequencing.uio.no:8443/glsstatic
+        ProxyPass /GLS https://cees-lims.sequencing.uio.no:8443/GLS
+        ProxyPassReverse /GLS https://cees-lims.sequencing.uio.no:8443/GLS
+        ProxyPass /lablink https://cees-lims.sequencing.uio.no:8443/lablink
+        ProxyPassReverse /lablink https://cees-lims.sequencing.uio.no:8443/lablink
+        ProxyPass /api https://cees-lims.sequencing.uio.no:8443/api
+        ProxyPassReverse /api https://cees-lims.sequencing.uio.no:8443/api
+
+        Redirect / https://cees-lims.sequencing.uio.no/clarity/
+        </VirtualHost>
+
+        # Redirect to https
+        <VirtualHost cees-lims.sequencing.uio.no:80>
+        Redirect / https://cees-lims.sequencing.uio.no/clarity/
+        </VirtualHost>
 
 
+
+The files that were moved into the `/etc/pki/tls` dir will have the wrong SELinux labels. Use this command to correct that:
+
+    sudo restorecon -R /etc/pki/tls/
 
