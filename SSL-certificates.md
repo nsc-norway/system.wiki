@@ -60,7 +60,13 @@ Configure apache to use these certs by adding `/etc/httpd/conf.d/clarity.conf`:
 
 
 
-The files that were moved into the `/etc/pki/tls` dir will have the wrong SELinux labels. Use this command to correct that:
+The files that were moved into the `/etc/pki/tls` dir will have the wrong SELinux labels. Use this command to correct it:
 
     sudo restorecon -R /etc/pki/tls/
 
+Now restart apache and jboss and confirm that the page loads using https://<hostname> .
+
+    sudo /etc/init.d/httpd restart
+    sudo /etc/init.d/jboss restart
+
+Make sure apache is set to start on reboot: `sudo chkconfig httpd on`.
