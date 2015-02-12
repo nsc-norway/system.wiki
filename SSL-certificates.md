@@ -1,3 +1,7 @@
+This procedure sets up an SSL proxy at port 443, so the LIMS servers can be accessed via a normal https:// URL. That is, we don't need ports like :8080. We get valid SSL certificates from UiO, so there is never a warning message when loading the web interface. There will still be a warning when loading the operations interface.
+
+***
+
 First, generate a key pair and get a certificate for it. Follow the instructions in:
 
 * http://www.uio.no/tjenester/it/sikkerhet/ssl/kokebok.html
@@ -22,13 +26,8 @@ Then set up an SSL proxy. This is described on the Genologics support page, but 
 
 First make the changes to the file `/opt/gls/clarity/jboss-4.2.3.GA/server/default/deploy/jboss-web.deployer/server.xml_sslsocket`.
 
-Then install the mod_ssl yum package, as this is not installed by default. Use the Genologics clarity.conf file for apache, but fix this first: Before "# Redirect to https" there should be a closing tag, `</VirtualHost>`. 
+Then install the mod_ssl yum package, as this is not installed by default. Use the Genologics clarity.conf file for apache, but fix this first: Before "# Redirect to https" there should be a closing tag, `</VirtualHost>`. Here is an example:
 
-As stated in the Genologics document, place the config file in `/etc/httpd/conf.d`. 
-
-Set the path to the certificates correctly in the file, and set the hostname. The path to the private key and server certificate are the same as where the .key and host .crt files were saved. The server certificate and the SSLCertificateChainFile are the files that were returned in the email from USIT/UNINETT.
-
-Configure apache to use these certs by adding `/etc/httpd/conf.d/clarity.conf`:
 
         #Configuration for Clarity LIMS with Apache Proxy and SSL
 
@@ -57,6 +56,13 @@ Configure apache to use these certs by adding `/etc/httpd/conf.d/clarity.conf`:
         <VirtualHost cees-lims.sequencing.uio.no:80>
         Redirect / https://cees-lims.sequencing.uio.no/clarity/
         </VirtualHost>
+
+As stated in the Genologics document, place the config file in `/etc/httpd/conf.d`. 
+
+Set the path to the certificates correctly in the file, and set the hostname. The path to the private key and server certificate are the same as where the .key and host .crt files were saved. The SSLCertificateFile and the SSLCertificateChainFile are the files that were returned in the email from USIT/UNINETT.
+
+Configure apache to use these certs by adding `/etc/httpd/conf.d/clarity.conf`:
+
 
 
 
