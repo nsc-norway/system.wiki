@@ -26,4 +26,8 @@ Then install the mod_ssl yum package, as this is not installed by default. Use t
 
 As stated in the Genologics document, place the config file in `/etc/httpd/conf.d`. 
 
-Set the path to the certificates correctly in the file, and set the hostname. The path to the private key and server certificate are the same as where the .key and host .crt files were saved. For SSLCertificateChainFile, use `terena.pem` that was received with the UiO certificates.
+Set the path to the certificates correctly in the file, and set the hostname. The path to the private key and server certificate are the same as where the .key and host .crt files were saved. The server certificate and the SSLCertificateChainFile are the files that were returned in the email from USIT/UNINETT.
+
+
+
+
