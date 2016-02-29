@@ -34,4 +34,10 @@ Site files could be copied from existing tests, will be the same.
 
     python /var/portal/OrderPortal/orderportal/scripts/init_database.py -s /var/portal/settings.yaml
 
+- Start the portal (test):
+
+    cd /var/portal/OrderPortal/orderportal
+    python app_orderportal.py -s /var/portal/settings.yaml
+
+
 
