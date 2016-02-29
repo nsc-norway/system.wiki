@@ -29,7 +29,9 @@ Site files could be copied from existing tests, will be the same.
 
     /var/portal/OrderPortal
 
-
-
 - Edit config file.
+- Run the database init script (if creating a new install):
+
+    python /var/portal/OrderPortal/orderportal/scripts/init_database.py -s /var/portal/settings.yaml
+
 
