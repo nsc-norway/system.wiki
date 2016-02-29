@@ -2,6 +2,7 @@
 
 - Install dependencies:
   - tornado, pyyaml and markdown from pip
+  - Undeclared dependency in markdown pip package? Also install importlib.
   - CouchDB: on Cent6 have to use source installation. See guides online.
 
 - Create a database in couch: 
