@@ -9,10 +9,19 @@
   - Log on to web UI at http://<server>:5984/_utils/index.html 
   - Create database orderportal_nsc
   - Configure couchdb to only accept connections on localst
+
 - Needed files:
   - Code: git repo
   - Config file: settings.yaml
   - Site files: Misc. yaml files.
   - Client-side dependencies: jquery-ui, jQuery, etc. See email from Per; stored in <git repo>/orderportal/static/
+
+I do the following layout for now:
+All order portal files under ''/var/portal''.
+ - Git repo -> /var/portal/OrderPortal (where OrderPortal is the root folder of git repo)
+ - Config file -> /var/portal/settings.yaml
+ - Site files -> /var/portal/site
+
+Site files could be copied from existing tests, will be the same.
 
 
