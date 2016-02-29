@@ -25,7 +25,8 @@ All order portal files under ''/var/portal''.
 Site files could be copied from existing tests, will be the same.
 
 - Install a "path" file to put order portal on the path: ''/usr/lib64/python2.7/site-packages/orderportal.pth'':
-     /var/portal/OrderPortal
+
+    /var/portal/OrderPortal
 
 
 
