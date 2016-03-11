@@ -5,6 +5,7 @@ This procedure sets up an SSL proxy at port 443, so the LIMS servers can be acce
 First, generate a key pair and get a certificate for it. Follow the instructions in:
 
 * http://www.uio.no/tjenester/it/sikkerhet/ssl/kokebok.html
+* http://www.uio.no/tjenester/it/sikkerhet/sertifikater/bestilling.html
 
 Make sure that the private key (.key) is not readable by others. Ideally, run the openssl commands in a directory which is only accessible to your user. 
 
