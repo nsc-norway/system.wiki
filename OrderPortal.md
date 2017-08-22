@@ -1,4 +1,28 @@
-# Order portal setup instructions
+### Order portal setup notes
+
+## 1. Install httpd
+
+    yum install httpd mod_ssl
+
+Configure httpd: create a config file in ''/etc/httpd/conf.d/portal.conf'':
+
+`# Configuration for NSC deployment of SciLife's order portal`
+
+`<VirtualHost portal.sequencing.uio.no:443>`
+	`SSLEngine on`
+	`SSLProxyEngine on`
+	`SSLCertificateKeyFile /etc/pki/tls/private/portal.sequencing.uio.no.key`
+	`SSLCertificateFile /etc/pki/tls/portal_sequencing_uio_no_916096/portal_sequencing_uio_no.crt`
+	`SSLCertificateChainFile /etc/pki/tls/portal_sequencing_uio_no_916096/DigiCertCA.crt`
+
+	`ProxyPass / http://localhost:8882/`
+	`ProxyPassReverse / http://localhost:8882/`
+`</VirtualHost>`
+
+`<VirtualHost portal.sequencing.uio.no:80>`
+	`Redirect / https://portal.sequencing.uio.no/`
+`</VirtualHost>`
+
 
 - Install dependencies:
   - tornado, pyyaml and markdown from pip
