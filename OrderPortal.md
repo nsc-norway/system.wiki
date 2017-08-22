@@ -33,12 +33,41 @@ Enable the repo and install: http://docs.couchdb.org/en/latest/install/unix.html
 
     yum install couchdb
 
-Follow the initial setup instructions.
+Follow the initial setup instructions. To access the web interface use ssh forwarding, `ssh -L5984:localhost:5984 portal.sequencing.uio.no`. 
+
+Migrate the database in. This was done using `/opt/couchdb/bin/couchup` when moving to RHEL 7.
+
+In the UI, after setup, create a user for the portal application:
 
 
 
 
-- Install dependencies:
+## Create install directory
+
+   mkdir /opt/nsc
+
+Check out the OrderPortal repo here, which will act as the installed application. Also create the site directory. The site directory holds our local modifications and settings. It will probably never have to be remade, just copied from the previous server or a backup.
+
+	[paalmbj@portal ~]$ ls -la /opt/nsc/
+	total 20
+	drwxrwxr-x. 4 root    nsc-ous-admin  101 Aug 22 16:05 .
+	drwxr-xr-x. 7 root    root            70 Aug 22 14:52 ..
+	drwxr-xr-x. 4 paalmbj paalmbj       4096 Aug 22 15:24 OrderPortal
+	drwxr-xr-x. 2 paalmbj paalmbj       4096 Aug 22 15:24 portal-site-nsc
+	-rwxrwxr-x. 1 paalmbj paalmbj        193 Apr  7  2016 run_debug.sh
+	-rwxrwxr-x. 1 paalmbj paalmbj        211 Apr  7  2016 run_messenger.sh
+	-rwxrwxr-x. 1 paalmbj paalmbj        209 Apr  7  2016 run.sh
+
+
+
+## Install dependencies:
+
+Yum packages:
+
+  - python-tornado
+
+
+
   - tornado, pyyaml and markdown from pip
   - Undeclared dependency in markdown pip package? Also install importlib.
   - CouchDB: on Cent6 have to use source installation. See guides online.
