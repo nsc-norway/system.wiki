@@ -77,6 +77,12 @@ Yum packages:
 
   - python-tornado
 
+At any time, the application can be invoked manually, to test if it is ready. This file `run.sh` can be used to start it:
+
+	#!/bin/sh
+	export PYTHONPATH=/opt/nsc/OrderPortal
+	cd /opt/nsc/OrderPortal/orderportal
+	python /opt/nsc/OrderPortal/orderportal/app_orderportal.py -s /opt/nsc/portal-site-nsc/settings.yaml
 
 
   - tornado, pyyaml and markdown from pip
