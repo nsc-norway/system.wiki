@@ -73,16 +73,26 @@ Check out the OrderPortal repo here, which will act as the installed application
 
 ## Install dependencies:
 
-Yum packages:
-
-  - python-tornado
-
 At any time, the application can be invoked manually, to test if it is ready. This file `run.sh` can be used to start it:
 
 	#!/bin/sh
 	export PYTHONPATH=/opt/nsc/OrderPortal
 	cd /opt/nsc/OrderPortal/orderportal
 	python /opt/nsc/OrderPortal/orderportal/app_orderportal.py -s /opt/nsc/portal-site-nsc/settings.yaml
+
+Yum packages:
+
+  - python-tornado PyYAML 
+
+Pip packages: First install pip: 
+
+    sudo yum install python-pip 
+
+Pip install works (!?!) even in the firewall zone (otherwise, use proxy server).
+
+    CouchDB
+
+TODO: This is as far as I got. Install OpenPYXL.
 
 
   - tornado, pyyaml and markdown from pip
