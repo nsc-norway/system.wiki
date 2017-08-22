@@ -4,7 +4,7 @@
 
     yum install httpd mod_ssl
 
-Configure httpd: create a config file in ''/etc/httpd/conf.d/portal.conf'':
+Configure httpd: create a config file in `/etc/httpd/conf.d/portal.conf`:
 
 	# Configuration for NSC deployment of SciLife's order portal
 	
@@ -22,6 +22,20 @@ Configure httpd: create a config file in ''/etc/httpd/conf.d/portal.conf'':
 	<VirtualHost portal.sequencing.uio.no:80>
 		Redirect / https://portal.sequencing.uio.no/
 	</VirtualHost>
+
+Also install the private key and certs referenced in this config file (This will have to be requested from a certification authority if it's a new server).
+
+Confirm server gives a HTTP 503 (expected until we get tornado going): `curl https://portal.sequencing.uio.no` (the point is that it responds to requests, with a valid SSL cert).
+
+## CouchDB
+
+Enable the repo and install: http://docs.couchdb.org/en/latest/install/unix.html#installation-using-the-apache-couchdb-convenience-binary-packages. On RHEL7, the string $releasever must be replaced by 7, because the package is designed for CentOS.
+
+    yum install couchdb
+
+Follow the initial setup instructions.
+
+
 
 
 - Install dependencies:
