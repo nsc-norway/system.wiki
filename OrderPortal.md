@@ -38,6 +38,17 @@ Follow the initial setup instructions. To access the web interface use ssh forwa
 Migrate the database in. This was done using `/opt/couchdb/bin/couchup` when moving to RHEL 7.
 
 In the UI, after setup, create a user for the portal application:
+  - Enter the `_users` database and create a document (!)
+
+This will create a user called "portal":
+
+	{
+	    "_id": "org.couchdb.user:portal",
+	    "name": "portal",
+	    "type": "user",
+	    "roles": [],
+	    "password": "xxxxx"
+	}
 
 
 
