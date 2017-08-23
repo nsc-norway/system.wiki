@@ -115,6 +115,19 @@ The tornado server should only operate locally, and we rely on the ''iptables'' 
 
 Go to http://portal.sequencing.uio.no:8882
 
+## Set up user and permissions
+
+The tornado server could run as a new user called tornado. Step 1 is to create a system user:
+
+    sudo useradd -r tornado
+
+In general, the code and files in `/opt/nsc` are not confidential, and could be world readable. Tornado does not need to write to any of the files, just the database. There is one exception, the file which contains the database password and other secrets. This file should ideally be readable only by the tornado group and writable by the admins. That's not easy, so we can use sudo to edit it instead.
+
+    sudo chmod 660 /opt/nsc/portal-site-nsc/settings.yaml
+    sudo chown tornado:tornado /opt/nsc/portal-site-nsc/settings.yaml
+
+Beware of hidden swap files left over by e.g. vim when editing.
+
 ## Auto-start using supervisord
 
 Supervisor can be used to launch the tornado server on boot. First install it
