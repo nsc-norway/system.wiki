@@ -25,6 +25,12 @@ Configure httpd: create a config file in `/etc/httpd/conf.d/portal.conf`:
 
 Also install the private key and certs referenced in this config file (This will have to be requested from a certification authority if it's a new server).
 
+Start the server and enable on boot:
+
+    sudo systemctl start httpd
+    sudo systemctl enable httpd
+
+
 Confirm server gives a HTTP 503 (expected until we get tornado going): `curl https://portal.sequencing.uio.no` (the point is that it responds to requests, with a valid SSL cert).
 
 ## CouchDB
