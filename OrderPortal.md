@@ -96,6 +96,22 @@ Here are the packages installed from pip:
 
     CouchDB openpyxl
 
+The portal should now start using the ''run.sh'' shown above. 
+
+## Firewall exception 
+
+    sudo firewall-cmd --add-service=https --permanent
+    sudo firewall-cmd --add-service=https
+
+The tornado server should only operate locally, and we rely on the ''iptables'' firewall (managed by ''firewall-cmd'') to block access. It is then up to Apache httpd to wrap it in SSL and serve it on the standard port 443. It may be useful to test the tornado server directly though, use this:
+
+    sudo firewall-cmd --add-port=8882 # Temporary, reboot to clear
+
+Go to http://portal.sequencing.uio.no:8882
+
+
+## Create install directory
+
 
 # Notes from previous round, when it was actually installed
 
