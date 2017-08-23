@@ -82,28 +82,22 @@ At any time, the application can be invoked manually, to test if it is ready. Th
 
 Yum packages:
 
-  - python-tornado PyYAML 
+  - python-tornado PyYAML
 
 Pip packages: First install pip: 
 
-    sudo yum install python-pip 
+    sudo yum install python-pip
 
-Pip install works (!?!) even in the firewall zone (otherwise, use proxy server).
+Pip install worked at the time of installation. Maybe the server has been taken out of the firewall zone. The command to install pip packages with proxy, inside the DMZ, is: 
 
-    CouchDB
+    pip install --proxy http://updateproxy.uio.no:3128 pip-pakke
 
-TODO: This is as far as I got. Install OpenPYXL.
+Here are the packages installed from pip:
+
+    CouchDB openpyxl
 
 
-  - tornado, pyyaml and markdown from pip
-  - Undeclared dependency in markdown pip package? Also install importlib.
-  - CouchDB: on Cent6 have to use source installation. See guides online.
-
-- Create a database in couch: 
-  - temporarily configure couchdb to listen to an external interface, see /usr/local/etc/couchdb/local.ini  >> bind_address
-  - Log on to web UI at http://<server>:5984/_utils/index.html 
-  - Create database orderportal_nsc
-  - Configure couchdb to only accept connections on localst (revert configuration)
+# Notes from previous round, when it was actually installed
 
 - Needed files:
   - Code: git repo
@@ -111,27 +105,4 @@ TODO: This is as far as I got. Install OpenPYXL.
   - Site files: Misc. yaml files.
   - Client-side dependencies: jquery-ui, jQuery, etc. See email from Per; stored in <git repo>/orderportal/static/
 
-I do the following layout for now:
-All order portal files under ''/var/portal''.
- - Git repo -> /var/portal/OrderPortal (where OrderPortal is the root folder of git repo)
- - Config file -> /var/portal/settings.yaml
- - Site files -> /var/portal/site
-
-Site files could be copied from existing tests, will be the same.
-
-- Install a "path" file to put order portal on the path: ''/usr/lib64/python2.7/site-packages/orderportal.pth'':
-
-    /var/portal/OrderPortal
-
-- Edit config file.
-- Run the database init script (if creating a new install):
-
     python /var/portal/OrderPortal/orderportal/scripts/init_database.py -s /var/portal/settings.yaml
-
-- Start the portal (test):
-
-    cd /var/portal/OrderPortal/orderportal
-    python app_orderportal.py -s /var/portal/settings.yaml
-
-
-
