@@ -105,12 +105,26 @@ The portal should now start using the ''run.sh'' shown above.
 
 The tornado server should only operate locally, and we rely on the ''iptables'' firewall (managed by ''firewall-cmd'') to block access. It is then up to Apache httpd to wrap it in SSL and serve it on the standard port 443. It may be useful to test the tornado server directly though, use this:
 
-    sudo firewall-cmd --add-port=8882 # Temporary, reboot to clear
+    sudo firewall-cmd --add-port=8882/tcp # Temporary, reboot to clear
 
 Go to http://portal.sequencing.uio.no:8882
 
+## Auto-start using supervisord
 
-## Create install directory
+Supervisor can be used to launch the tornado server on boot. First install it
+
+    sudo yum install supervisor
+
+The following job definition can be added to `/etc/supervisord.conf` to start tornado:
+
+	[program:portal]
+	user=tornado
+	command=/opt/nsc/run.sh
+	autostart=true
+	autorestart=false
+	log_stdout=true
+	log_stderr=true
+	logfile=/var/log/portal.log
 
 
 # Notes from previous round, when it was actually installed
