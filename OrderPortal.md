@@ -99,6 +99,8 @@ Here are the packages installed from pip:
 
 # Notes from previous round, when it was actually installed
 
+The notes above are from migration to RHEL7. Some files could then just be copied over. The below describes how to set up the Portal settings, but it is out of date, unfortunately.
+
 - Needed files:
   - Code: git repo
   - Config file: settings.yaml
