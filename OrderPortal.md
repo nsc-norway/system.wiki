@@ -33,6 +33,10 @@ Start the server and enable on boot:
 
 Confirm server gives a HTTP 503 (expected until we get tornado going): `curl https://portal.sequencing.uio.no` (the point is that it responds to requests, with a valid SSL cert).
 
+The http proxy also needs a SELinux exception in order to be allowed to make connections to tornado.
+
+    setsebool -P httpd_can_network_connect 1
+
 ## CouchDB
 
 Enable the repo and install: http://docs.couchdb.org/en/latest/install/unix.html#installation-using-the-apache-couchdb-convenience-binary-packages. On RHEL7, the string $releasever must be replaced by 7, because the package is designed for CentOS.
@@ -56,7 +60,9 @@ This will create a user called "portal":
 	    "password": "xxxxx"
 	}
 
+Enable auto-start of CouchDB:
 
+    sudo systemctl enable couchdb
 
 
 ## Create install directory
@@ -144,6 +150,18 @@ The following job definition can be added to `/etc/supervisord.conf` to start to
 	log_stdout=true
 	log_stderr=true
 	logfile=/var/log/portal.log
+
+The log file *may* need to be writable by the tornado user. Never checked properly.
+
+The next step is to confirm that everything starts on reboot.
+
+First line of troubleshooting may be these commands (no particular order):
+
+    sudo supervisorctl status
+    sudo -u tornado /opt/nsc/run.sh
+    curl http://portal.sequencing.uio.no:8882
+
+The configured portal log `/var/log/portal.log`.
 
 
 # Notes from previous round, when it was actually installed
