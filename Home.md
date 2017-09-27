@@ -4,5 +4,6 @@ This wiki is for management of the IT infrastructure common to both nodes of the
 
 * [Setup](Setup) -- Server setup
 * [Backups](Backups)
+* [LimsProcedures](LIMS procedures)
 * [SSL](SSL certificates)
 * [OrderPortal] -- Setup of the OrderPortal (https://github.com/pekrau/OrderPortal) software
