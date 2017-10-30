@@ -18,7 +18,7 @@ List the current search path with the following command:
 
 This will output the commands necessary to set these settings(!). Copy the command for the relevant sequencer, edit the command to have the right path, and run it.
 
-Then restart the relevant sequencer integration service: The scripts are called /etc/init.d/*_seqservice*. Exit the sudo as glsjboss and run the script for the sequencer in question as root:
+Then restart the relevant sequencer integration service: The scripts are called /etc/init.d/\*_seqservice\*. Exit the sudo as glsjboss and run the script for the sequencer in question as root:
 
     sudo /etc/init.d/miseq_seqservice-v5 restart
 
