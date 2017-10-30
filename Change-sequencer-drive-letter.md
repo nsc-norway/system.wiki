@@ -4,7 +4,7 @@ This is a list of necessary changes to the LIMS integrations if changing the dri
 
 ### 1. Script file
 
-On the sequencer, in the folder `C:\gls\`, there are one or two scripts. Edit the drive letter in the line containing `DESTINATION_PATH`, near the top of the file.
+On the sequencer, in the folder `C:\gls\`, there are one or two scripts. Edit the drive letter in the line containing `DESTINATION_PATH`, near the top of the file(s).
 
     set DESTINATION_PATH=?:\gls_events
 
