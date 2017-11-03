@@ -14,7 +14,7 @@ Change to glsjboss user: `sudo -u glsjboss -s`. Go to `/opt/gls/clarity/tools/pr
 
 List the current search path with the following command:
 
-    java -jar omxprops-ConfigTools.jar export | grep seqservice.netPathPrefixSearch.1
+    java -jar omxprops-ConfigTool.jar export | grep seqservice.netPathPrefixSearch.1
 
 This will output the commands necessary to set these settings(!). Copy the command for the relevant sequencer, edit the command to have the right path, and run it.
 
