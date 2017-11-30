@@ -12,8 +12,8 @@ The general principle we use is that no configuration objects (such as process t
 
 The following objects can be versioned:
 
-   * Protocols and their step configuration
-   * Process types and their UDFs
+   * Protocols (together with their step configuration)
+   * Process types (together with their UDFs)
    * Reagent kits
 
 Sample and Project UDFs cannot be updated using versioning, and the changes need to be applied in parallel on both server instances. Workflows cannot be renamed, so it is usually just as practical to create new workflows on the production server each time new protocols are installed.
