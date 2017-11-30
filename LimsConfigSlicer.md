@@ -42,7 +42,7 @@ The transport.sh script calls the config slicer to perform roughly these command
    * Export an XML config file from dev using the manifest
    * Validate the XML against prod. If not valid, terminate here.
    * Prompt for confirmation to import
-   * Import on production
+   * Import the XML on production
 
 Usage: Log on to the *production* server ous-lims.sequencing.uio.no and change to the glsjboss user
 
