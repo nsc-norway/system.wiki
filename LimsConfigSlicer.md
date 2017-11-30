@@ -68,7 +68,7 @@ Typically there will be conflicts. The easiest is to first look at the output an
 Common options are:
 
    * Manually change to object so it matches on both sides
-   * Create a new version for the object
+   * Create a new version of the object by renaming it on the dev server
 
 The configslicer.log XML diff sometimes produces a heap of "false positive" differences, with just the order of the XML attributes changed (irrelevant). It can still be useful for trying to spot the differences.
 
