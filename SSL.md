@@ -72,3 +72,22 @@ The directory might look like this:
 
 To test it, restart htttpd: `/etc/init.d/httpd restart`. Note though, that this may fail catastrophically, so make sure nobody is using the server at the time. It is fine to update the Apache cert before dealing with the Java keystore (next section). Now you can open up the site in a browser and inspect the certificate. Check that it is valid, and that the expiry date is correct.
 
+## Installation of certificate for JBoss
+
+The process is described here: https://genologics.zendesk.com/hc/en-us/articles/213973423-Creating-a-Java-Keystore-SSL-Certificate-for-Clarity-LIMS
+
+As of early 2018, we don't have all the certificates we need, between the two .crt files. The chain is:
+
+    DigiCert Assured ID Root CA
+    \   TERENA SSL CA 3
+        \   sandbox-lims.sequencing.uio.no (the server in question)
+
+The additional certificate file, DigiCertCA.crt doesn't contain the DigiCert Root CA, but it contains an intermediate CA certificate signed by the root, for the TERENA CA. To inspect the crt issue:
+
+    openssl x509 -text -noout -in DigiCertCA.crt
+
+### Getting the root CA
+So we need to get a hold of the root CA. This has already been done for the root "DigiCert Assured ID Root CA", and it's placed in /root/ssl/DigiCertAssuredIDRootCA.crt. Here is how to get it, though: This can actually be exported from the browser, which already has this well known root CA installed. Assuming you already installed the Apache cert, inspect the chain of that certificate and choose Export on the root certificate (DigiCert Assured ID Root CA).
+
+### Continue with the installation
+
