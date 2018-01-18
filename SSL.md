@@ -1,6 +1,8 @@
 # LIMS server certificate renewal
 
-The first step is to generate a certificate signing request (CSR) and corresponding key. This can be done as the root used (so it's easy for someone else to take over next time). The response time for a CSR is typically a few days.
+The first step is to generate a certificate signing request (CSR) and corresponding key. This can be done as the root used (so it's easy for someone else to take over next time). The CSR must be sent to the www-drift group at UiO, and the response time is typically a few days.
+
+After receiving the response, the cert must be installed in Apache and JBoss (Apache handles the web-UI and JBoss handles the operations UI).
 
 ## CSR generation
 
@@ -47,4 +49,28 @@ Transfer the .crt files to the server which needs the certificates. These are no
     scp *.crt sandbox-lims.sequencing.uio.no:/tmp/
 
 ## Installation for Apache httpd
+
+The Clarity-specific Apache configuration is located in `/etc/httpd/conf.d/clarity.conf`. This includes some lines to specify which certificate files to use:
+
+    SSLCertificateFile /etc/httpd/sslcertificate/ssl.crt
+    SSLCertificateKeyFile /etc/httpd/sslcertificate/private.key
+    SSLCertificateChainFile /etc/httpd/sslcertificate/chain.pem
+
+The file names may be different, depending on what was used when installing the server. Now is a good time to back up the old certs and move them out of the way. Referreing to the previous file names and configuration items, the correct files should now be:
+
+    # cd /etc/httpd/sslcertificate
+    # cp /tmp/DigiCertCA.crt chain.pem
+    # cp /tmp/sandbox-lims_sequencing_uio_no.crt ssl.crt
+    # chmod go-rwx private.key
+    # chown apache private.key
+
+The directory might look like this:
+
+    drwxr-xr-x 2 root   root 4096 Jan 18 11:11 archive
+    -rwxr-xr-x 1 root   root 1818 Jan 18 15:28 chain.pem
+    drwxr-xr-x 2 root   root 4096 Jan 18 15:26 old-cert
+    -rw------- 1 apache root 1704 Jan 18 15:29 private.key
+    -rwxr-xr-x 1 root   root 1900 Jan 18 15:28 ssl.crt
+
+To test it, restart htttpd: `/etc/init.d/httpd restart`. Note though, that this may fail catastrophically, so make sure nobody is using the server at the time.
 
