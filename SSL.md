@@ -132,7 +132,7 @@ After JBoss has stared, the following command can be used to inspect the cert of
 
     echo | openssl s_client -showcerts -servername ${HOSTNAME} -connect ${HOSTNAME}:3873  | openssl x509 -inform pem -noout -text
 
-The following messages are _expected_. Their absence indicates a problem (possible the certification chain is not present):
+The following messages are expected, but their absence does not necessary indicate a problem:
 
     verify error:num=19:self signed certificate in certificate chain
     140735538430856:error:14082174:SSL routines:ssl3_check_cert_and_algorithm:dh key too small:s3_clnt.c:3641:
