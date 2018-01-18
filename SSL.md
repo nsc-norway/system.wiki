@@ -74,9 +74,9 @@ To test it, restart htttpd: `/etc/init.d/httpd restart`. Note though, that this 
 
 ## Installation of certificate for JBoss
 
-The process is described here: https://genologics.zendesk.com/hc/en-us/articles/213973423-Creating-a-Java-Keystore-SSL-Certificate-for-Clarity-LIMS
+The process is described here: https://genologics.zendesk.com/hc/en-us/articles/213973423-Creating-a-Java-Keystore-SSL-Certificate-for-Clarity-LIMS . Since we requested a cert for Apache, not JBoss, we can't use this guide, which makes a CSR with keytool. Instead, we must create a p12 package with both the private key and the certificates, then import that into the keystore.
 
-As of early 2018, we don't have all the certificates we need, between the two .crt files. The chain is:
+As of early 2018, we don't have the actual root CA in the two .crt files. The chain is:
 
     DigiCert Assured ID Root CA
     \   TERENA SSL CA 3
@@ -87,7 +87,9 @@ The additional certificate file, DigiCertCA.crt doesn't contain the DigiCert Roo
     openssl x509 -text -noout -in DigiCertCA.crt
 
 ### Getting the root CA
-So we need to get a hold of the root CA. This has already been done for the root "DigiCert Assured ID Root CA", and it's placed in /root/ssl/DigiCertAssuredIDRootCA.crt. Here is how to get it, though: This can actually be exported from the browser, which already has this well known root CA installed. Assuming you already installed the Apache cert, inspect the chain of that certificate and choose Export on the root certificate (DigiCert Assured ID Root CA).
+So we need to get a hold of the root CA. This has already been done for the root "DigiCert Assured ID Root CA", and it's placed in `/root/ssl/DigiCertAssuredIDRootCA.crt`. Here is how to get it (if the root has changed, etc):
+
+It can be exported from the browser, which already has this well known root CA installed. Assuming you already installed the Apache cert, inspect the chain of that certificate and choose Export on the root certificate (DigiCert Assured ID Root CA).
 
 ### Continue with the installation
 
