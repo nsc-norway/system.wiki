@@ -91,5 +91,20 @@ So we need to get a hold of the root CA. This has already been done for the root
 
 It can be exported from the browser, which already has this well known root CA installed. Assuming you already installed the Apache cert, inspect the chain of that certificate and choose Export on the root certificate (DigiCert Assured ID Root CA).
 
-### Continue with the installation
+### Prepare the certificate package
 
+This will export the key, cert and CA into a file in /tmp:
+
+    openssl pkcs12 -export -in ssl.crt -inkey private.key -CAfile chain.pem -out /tmp/keystore.p12
+
+When prompted for a password, enter the password specified in the zendesk page linked at the top of this section (JBoss).
+
+Move the old JBoss keystore out of the way -- we will be replacing it!
+
+    mv /opt/gls/clarity/jboss-4.2.3.GA/server/default/conf/keystore /opt/gls/clarity/jboss-4.2.3.GA/server/default/conf/keystore.bak
+
+Now the certificate can be imported into the keystore:
+
+    su - glsjboss -c '/opt/gls/jdk8/jdk1.8.0_20/bin/keytool -importkeystore -srckeystore /tmp/keystore.p12 -srcstoretype PKCS12 -destkeystore /opt/gls/clarity/jboss-4.2.3.GA/server/default/conf/keystore'
+
+Enter the password again twice.
