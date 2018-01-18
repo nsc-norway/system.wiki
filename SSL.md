@@ -99,7 +99,7 @@ We need a "certificate chain" file, containing the root CA and the intermediate 
 
 (The source files are described above) The following command will export the key, cert and CA into a file in /tmp:
 
-    openssl pkcs12 -export -in ssl.crt -inkey private.key -CAfile chain.pem -out /tmp/keystore.p12
+    openssl pkcs12 -export -in ssl.crt -inkey private.key -chain -CAfile chain.pem -out /tmp/keystore.p12
 
 The password to use is given in the Zendesk page linked at the beginning of this section (JBoss). Third point in the blue box. It is important to use this password, and not just any password.
 
@@ -115,10 +115,19 @@ Now the certificate can be imported into the keystore:
 
 Enter the password again as many times as prompted.
 
-Important: now remove /tmp/keystore.p12. It is no longer needed, and it contains sensitive information, the private key.
+Important: **now remove /tmp/keystore.p12**. It is no longer needed, and it contains sensitive information, the private key.
 
 Now start JBoss again and validate that there are not too many stack traces in the log output:
 
     /etc/init.d/jboss start
     /etc/init.d/jboss log
 
+After JBoss has stared, the following command can be used to inspect the cert of the JBoss service (run on the server itself, or substitute $HOSTNAME for something else):
+
+    echo | openssl s_client -showcerts -servername ${HOSTNAME} -connect ${HOSTNAME}:3873  | openssl x509 -inform pem -noout -text
+
+Check that the validity is the new date.
+
+Even if this works, there could be errors. Then start the Ops. interface and watch out for errors in the JBoss log too. If login works, then the cert is probably correct.
+
+## That's it. Check
