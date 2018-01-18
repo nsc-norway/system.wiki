@@ -54,19 +54,19 @@ The Clarity-specific Apache configuration is located in `/etc/httpd/conf.d/clari
 
     SSLCertificateFile /etc/httpd/sslcertificate/ssl.crt
     SSLCertificateKeyFile /etc/httpd/sslcertificate/private.key
-    SSLCertificateChainFile /etc/httpd/sslcertificate/chain.pem
+    SSLCertificateChainFile /etc/httpd/sslcertificate/ca.crt
 
 The file names may be different, depending on what was used when installing the server. Now is a good time to back up the old certs and move them out of the way. Referreing to the previous file names and configuration items, the correct files should now be:
 
     # cd /etc/httpd/sslcertificate
-    # cp /tmp/DigiCertCA.crt chain.pem
+    # cp /tmp/DigiCertCA.crt ca.crt
     # cp /tmp/sandbox-lims_sequencing_uio_no.crt ssl.crt
     # chmod go-rwx private.key
     # chown apache private.key
 
 The directory might look like this:
 
-    -rwxr-xr-x 1 root   root 1818 Jan 18 15:28 chain.pem
+    -rwxr-xr-x 1 root   root 1818 Jan 18 15:28 ca.crt
     -rw------- 1 apache root 1704 Jan 18 15:29 private.key
     -rwxr-xr-x 1 root   root 1900 Jan 18 15:28 ssl.crt
 
@@ -97,7 +97,9 @@ This will export the key, cert and CA into a file in /tmp:
 
     openssl pkcs12 -export -in ssl.crt -inkey private.key -CAfile chain.pem -out /tmp/keystore.p12
 
-When prompted for a password, enter the password specified in the zendesk page linked at the top of this section (JBoss).
+
+
+### Install a new keystore
 
 Move the old JBoss keystore out of the way -- we will be replacing it!
 
