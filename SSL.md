@@ -22,3 +22,7 @@ May want to grep for foo, to make sure no UiO example strings remain,
 
 Cat the CSR and use the order form: https://nettskjema.uio.no/answer/74868.html (also linked from the documentation above).
 
+The private key is now stored in root's home directory. Make sure that root's home directory is not readable by "others", the last three permission bits should be `-`:
+
+    # ls -ld /root
+    dr-xr-x---. 10 root root 4096 Jan 18 13:27 .
