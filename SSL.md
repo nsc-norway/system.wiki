@@ -66,9 +66,7 @@ The file names may be different, depending on what was used when installing the 
 
 The directory might look like this:
 
-    drwxr-xr-x 2 root   root 4096 Jan 18 11:11 archive
     -rwxr-xr-x 1 root   root 1818 Jan 18 15:28 chain.pem
-    drwxr-xr-x 2 root   root 4096 Jan 18 15:26 old-cert
     -rw------- 1 apache root 1704 Jan 18 15:29 private.key
     -rwxr-xr-x 1 root   root 1900 Jan 18 15:28 ssl.crt
 
