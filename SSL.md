@@ -101,7 +101,7 @@ We need a "certificate chain" file, containing the root CA and the intermediate 
 
     openssl pkcs12 -export -in ssl.crt -inkey private.key -CAfile chain.pem -out /tmp/keystore.p12
 
-The password to use is given in the Zendesk page linked at the beginning of this section (JBoss). It is important to use this password, and not just any password.
+The password to use is given in the Zendesk page linked at the beginning of this section (JBoss). Third point in the blue box. It is important to use this password, and not just any password.
 
 ### Install a new keystore
 
@@ -113,7 +113,12 @@ Now the certificate can be imported into the keystore:
 
     su - glsjboss -c '/opt/gls/jdk8/jdk1.8.0_20/bin/keytool -importkeystore -srckeystore /tmp/keystore.p12 -srcstoretype PKCS12 -destkeystore /opt/gls/clarity/jboss-4.2.3.GA/server/default/conf/keystore'
 
-Enter the password again twice.
+Enter the password again as many times as prompted.
 
-Important: now remove /tmp/keystore.p12. It is no longer needed.
+Important: now remove /tmp/keystore.p12. It is no longer needed, and it contains sensitive information, the private key.
+
+Now start JBoss again and validate that there are not too many stack traces in the log output:
+
+    /etc/init.d/jboss start
+    /etc/init.d/jboss log
 
