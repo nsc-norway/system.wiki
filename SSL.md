@@ -48,7 +48,7 @@ The certificate comes in a zip file, which looks like this when extracted:
 
 Transfer the .crt files to the server which needs the certificates. These are not security-sensitive files. Put them somewhere where your user has write access, e.g. tmp:
 
-    scp *.crt sandbox-lims.sequencing.uio.no:/tmp/
+    scp <path>/*.crt sandbox-lims.sequencing.uio.no:/tmp/
 
 ## Installation for Apache httpd
 
