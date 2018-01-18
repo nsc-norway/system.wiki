@@ -107,6 +107,10 @@ The password to use is given in the Zendesk page linked at the beginning of this
 
 ### Install a new keystore
 
+First stop JBoss:
+
+    /etc/init.d/jboss stop
+
 Move the old JBoss keystore out of the way -- we will be replacing it!
 
     mv /opt/gls/clarity/jboss-4.2.3.GA/server/default/conf/keystore /opt/gls/clarity/jboss-4.2.3.GA/server/default/conf/keystore.bak
