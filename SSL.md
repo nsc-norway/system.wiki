@@ -1,8 +1,10 @@
 # LIMS server certificate renewal
 
-The first step is to generate a certificate signing request (CSR) and corresponding key. This can be done as the root user (so it's easy for someone else to take over next time). The CSR must be sent to the www-drift group at UiO, via a Nettskjema given below, and the response time is typically a few days.
+The first step is to generate a certificate signing request (CSR) and corresponding key. The CSR must be sent to the www-drift group at UiO, via a Nettskjema given below, and the response time is typically a few days.
 
 After receiving the response, the cert must be installed in Apache and JBoss (Apache handles the web-UI and JBoss handles the operations UI).
+
+The server sandbox-lims.sequencing.uio.no is used as an example below. If operating on a different server, the commands should never contain sandbox-lims.sequencing.uio.no.
 
 ## CSR generation
 
