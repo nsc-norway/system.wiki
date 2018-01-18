@@ -70,5 +70,5 @@ The directory might look like this:
     -rw------- 1 apache root 1704 Jan 18 15:29 private.key
     -rwxr-xr-x 1 root   root 1900 Jan 18 15:28 ssl.crt
 
-To test it, restart htttpd: `/etc/init.d/httpd restart`. Note though, that this may fail catastrophically, so make sure nobody is using the server at the time.
+To test it, restart htttpd: `/etc/init.d/httpd restart`. Note though, that this may fail catastrophically, so make sure nobody is using the server at the time. It is fine to update the Apache cert before dealing with the Java keystore (next section). Now you can open up the site in a browser and inspect the certificate. Check that it is valid, and that the expiry date is correct.
 
