@@ -130,4 +130,4 @@ Check that the validity is the new date.
 
 Even if this works, there could be errors. Then start the Ops. interface and watch out for errors in the JBoss log too. If login works, then the cert is probably correct.
 
-## That's it. Check
+## That's it. New certificate installed :)
