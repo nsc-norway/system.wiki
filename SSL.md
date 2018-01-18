@@ -91,7 +91,7 @@ The additional certificate file, DigiCertCA.crt doesn't contain the DigiCert Roo
 ### Getting the root CA
 So we need to get a hold of the root CA. This has already been done for the root "DigiCert Assured ID Root CA", and it's placed in `/root/ssl/DigiCertAssuredIDRootCA.crt`. Here is how to get it (if the root has changed, etc):
 
-It can be exported from the browser, which already has this well known root CA installed. Assuming you already installed the Apache cert, inspect the chain of that certificate and choose Export on the root certificate (DigiCert Assured ID Root CA).
+It can be exported from the browser, which already has this well known root CA installed. Assuming you already installed the Apache cert, go to the LIMS web-UI, inspect the certificate chain, and choose Export on the root certificate (DigiCert Assured ID Root CA).
 
 ### Prepare the certificate package
 
