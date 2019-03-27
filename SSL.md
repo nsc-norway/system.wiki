@@ -52,22 +52,18 @@ Transfer the .crt files to the server which needs the certificates. These are no
 
 ## Verify certificate chain file
 
-1. View certificate
-
+1. View certificate ( could someone please help me fix this markup, what's wrong?)
 
     # openssl x509 -in certificate.crt -text -noout
 
-
 2. Validate certificate chain. DigiCertCA.crt contains an intermediate certificate.
-
 
     # openssl verify -untrusted DigiCertCA.crt dev-lims.sequencing.uio.no
     dev-lims.sequencing.uio.no.crt: OK
 
-
 ## Installation
 
-Check out this document on Zendesk for how to install new certs:
+Refer to this document on Zendesk for how to install new certs:
 
 https://genologics.zendesk.com/hc/en-us/articles/213990943-Installing-a-Purchased-SSL-TLS-Certificate
 
