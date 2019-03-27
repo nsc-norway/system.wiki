@@ -50,6 +50,17 @@ Transfer the .crt files to the server which needs the certificates. These are no
 
     scp <path>/*.crt sandbox-lims.sequencing.uio.no:/tmp/
 
+## Verify certificate chain file
+
+1. View certificate
+
+    # openssl x509 -in certificate.crt -text -noout
+
+2. Validate certificate chain. DigiCertCA.crt contains an intermediate certificate.
+
+    # openssl verify -untrusted DigiCertCA.crt dev-lims.sequencing.uio.no
+    dev-lims.sequencing.uio.no.crt: OK
+
 ## Installation
 
 Check out this document on Zendesk for how to install new certs:
