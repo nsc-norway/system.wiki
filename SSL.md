@@ -54,12 +54,12 @@ Transfer the .crt files to the server which needs the certificates. These are no
 
 1. View certificate
 
-    openssl x509 -in certificate.crt -text -noout
+     # openssl x509 -in certificate.crt -text -noout
 
 2. Validate certificate chain. DigiCertCA.crt contains an intermediate certificate.
 
-    openssl verify -untrusted DigiCertCA.crt dev-lims.sequencing.uio.no
-    dev-lims.sequencing.uio.no.crt: OK
+     # openssl verify -untrusted DigiCertCA.crt dev-lims.sequencing.uio.no
+     dev-lims.sequencing.uio.no.crt: OK
 
 ## Installation
 
