@@ -39,21 +39,14 @@ The private key is now stored in root's home directory. Make sure that root's ho
 
 ## After receiving the signed certificate
 
-The certificate comes in a zip file, which looks like this when extracted:
-
-    pcus307:pki paalmbj$ ls -l sandbox-lims_sequencing_uio_no_2509038/
-    total 56
-    -rwxr-xr-x@ 1 paalmbj  staff  1818 Jan 18 06:30 DigiCertCA.crt
-    -rwxr-xr-x@ 1 paalmbj  staff  1210 Jan 18 06:30 INSTALL_INSTRUCTIONS.en.txt
-    -rwxr-xr-x@ 1 paalmbj  staff  1222 Jan 18 06:30 INSTALL_INSTRUCTIONS.es.txt
-    -rwxr-xr-x@ 1 paalmbj  staff  1329 Jan 18 06:30 INSTALL_INSTRUCTIONS.fr.txt
-    -rwxr-xr-x@ 1 paalmbj  staff  1388 Jan 18 06:30 INSTALL_INSTRUCTIONS.it.txt
-    -rwxr-xr-x@ 1 paalmbj  staff  1221 Jan 18 06:30 INSTALL_INSTRUCTIONS.lt.txt
-    -rwxr-xr-x@ 1 paalmbj  staff  1900 Jan 18 06:30 sandbox-lims_sequencing_uio_no.crt
+The certificate comes in a zip file, which includes two .crt files, and possibly other files. Both crt files are needed.
 
 Transfer the .crt files to the server which needs the certificates. These are not security-sensitive files. Put them somewhere where your user has write access, e.g. tmp:
 
     scp <path>/*.crt sandbox-lims.sequencing.uio.no:/tmp/
+
+Then move the files into `/root/ssl` (not technically required).
+
 
 ## Verify certificate chain file
 
@@ -61,10 +54,10 @@ Transfer the .crt files to the server which needs the certificates. These are no
 
     \# openssl x509 -in certificate.crt -text -noout
 
-2. Validate certificate chain. DigiCertCA.crt contains an intermediate certificate.
+2. Validate certificate chain. intermediate.crt contains an intermediate certificate.
 
-    \# openssl verify -untrusted DigiCertCA.crt dev-lims.sequencing.uio.no
-    dev-lims.sequencing.uio.no.crt: OK
+    \# openssl verify -untrusted intermediate.crt dev-lims_sequencing.uio.no.crt
+    dev-lims_sequencing.uio.no.crt: OK
 
 ## Installation
 
@@ -85,3 +78,8 @@ https://genologics.zendesk.com/hc/en-us/articles/213990943-Installing-a-Purchase
     INFO: Testing Apache
     Syntax OK
     Apache Proxy is ready 
+
+
+Restart httpd to use the new certificate:
+
+    systemctl restart httpd
