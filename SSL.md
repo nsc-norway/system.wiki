@@ -57,7 +57,7 @@ Transfer the .crt files to the server which needs the certificates. These are no
 
 ## Verify certificate chain file
 
-1. View certificate ( could someone please help me fix this markup, what's wrong?)
+1. View certificate
 
     \# openssl x509 -in certificate.crt -text -noout
 
