@@ -2,19 +2,21 @@
 
 The first step is to generate a certificate signing request (CSR) and corresponding key. The CSR must be sent to the www-drift group at UiO, via a Nettskjema given below, and the response time is typically a few days.
 
-After receiving the response, the cert must be installed in Apache and JBoss (Apache handles the web-UI and JBoss handles the operations UI).
+After receiving the response, the cert must be installed in Clarity.
 
-The server sandbox-lims.sequencing.uio.no is used as an example below. If operating on a different server, the commands should never contain sandbox-lims.sequencing.uio.no.
+The server sandbox-lims.sequencing.uio.no is used as an example below. If operating on a different server, the commands should never contain sandbox-lims.sequencing.uio.no. This procedure assumes that you're running all commands locally on the server that you need the certificate for. It is definitely possible to generate the key and certificate somewhere else.
 
 ## CSR generation
 
 This is described here: http://www.uio.no/english/services/it/security/certificates/ssl.html
 
-Login as root: `sudo -i`. Go into /root/ssl. There may already be a ${HOSTNAME}.cnf, otherwise create it according to the spec on the UiO website.
+Login as root: `sudo -i`. Go into /root/ssl. 
 
-The following command will overwrite any existing files. This is usually OK, as the files in `/root/ssl` will have been copied elsewhere.
+There may already be a ${HOSTNAME}.cnf, otherwise create it according to the spec on the UiO website. If there are any existing files apart from ${HOSTNAME}.cnf, you can move them to an archive location (archive/).
 
     openssl req -new -config ${HOSTNAME}.cnf -keyout ${HOSTNAME}.key -out ${HOSTNAME}.csr
+
+It is not necessary to encrypt the private key like it says in the procedure. You need it in plaintext for the Clarity script later.
 
 Show the CSR:
 
@@ -22,9 +24,10 @@ Show the CSR:
 
 May want to grep for foo, to make sure no UiO example strings remain,
 
-    openssl req -text -noout -verify -in ${HOSTNAME}.csr | grep foo
+    openssl req -text -noout -verify -in ${HOSTNAME}.csr | grep foo   # No output containing foo!
 
-Cat the CSR and use the order form: https://nettskjema.uio.no/answer/74868.html (also linked from the documentation above). We need a certificate for Apache AND JBoss. Apache uses a standard format for the certificates, which works with openssl, so we can choose Apache when prompted in the form (then convert later).
+Cat the CSR and use the order form: https://nettskjema.uio.no/answer/74868.html (also linked from the documentation above). We need a certificate for Apache. Enter contact email: clarity-lims-it@sequencing.uio.no.
+
 
 The private key is now stored in root's home directory. Make sure that root's home directory is not readable by "others"; the last three permission bits should be `-`:
 
