@@ -22,11 +22,13 @@ Show the CSR:
 
     openssl req -text -noout -verify -in ${HOSTNAME}.csr
 
-May want to grep for foo, to make sure no UiO example strings remain,
+You may want to grep for foo, to make sure no UiO example strings remain,
 
     openssl req -text -noout -verify -in ${HOSTNAME}.csr | grep foo   # No output containing foo!
 
-Cat the CSR and use the order form: https://nettskjema.uio.no/answer/74868.html (also linked from the documentation above). We need a certificate for Apache. Enter contact email: clarity-lims-it@sequencing.uio.no.
+Cat the CSR and use the order form: https://nettskjema.uio.no/answer/74868.html (also linked from the documentation above).
+
+Enter contact email: clarity-lims-it@sequencing.uio.no.
 
 
 The private key is now stored in root's home directory. Make sure that root's home directory is not readable by "others"; the last three permission bits should be `-`:
