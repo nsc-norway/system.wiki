@@ -52,12 +52,17 @@ Then move the files into `/root/ssl` (not technically required).
 
 1. View certificate
 
+```
     \# openssl x509 -in certificate.crt -text -noout
+```
 
 2. Validate certificate chain. intermediate.crt contains an intermediate certificate.
 
+```
     \# openssl verify -untrusted intermediate.crt dev-lims_sequencing.uio.no.crt
+
     dev-lims_sequencing.uio.no.crt: OK
+```
 
 ## Installation
 
