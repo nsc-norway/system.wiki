@@ -12,7 +12,7 @@ This is described here: http://www.uio.no/english/services/it/security/certifica
 
 Login as root: `sudo -i`. Go into /root/ssl. 
 
-There may already be a `${HOSTNAME}.cnf`, otherwise create it according to the spec on the UiO website. If there are any existing files apart from ${HOSTNAME}.cnf, you can move them to an archive location (archive/).
+There may already be a `${HOSTNAME}.cnf`, otherwise create it according to the spec on the UiO website. If there are any existing files apart from `${HOSTNAME}.cnf`, you can move them to an archive location (archive/).
 
     openssl req -new -config ${HOSTNAME}.cnf -keyout ${HOSTNAME}.key -out ${HOSTNAME}.csr
 
