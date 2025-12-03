@@ -8,7 +8,9 @@ The server sandbox-lims.sequencing.uio.no is used as an example below. If operat
 
 ## CSR generation
 
-This is described here: http://www.uio.no/english/services/it/security/certificates/ssl.html
+This is described here: https://www.uio.no/tjenester/it/sikkerhet/sertifikater/kokebok.html
+
+UiO procedure changed and is now only in Norwegian.
 
 Login as root: `sudo -i`. Go into /root/ssl. 
 
@@ -26,7 +28,7 @@ You may want to grep for foo, to make sure no UiO example strings remain,
 
     openssl req -text -noout -verify -in ${HOSTNAME}.csr | grep foo   # No output containing foo!
 
-Cat the CSR and use the order form: https://nettskjema.uio.no/answer/74868.html (also linked from the documentation above).
+Cat the CSR and use the order form: [changed; see the uio page] (also linked from the documentation above).
 
 Enter contact email: clarity-lims-it@sequencing.uio.no
 
