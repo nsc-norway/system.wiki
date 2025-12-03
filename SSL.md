@@ -1,6 +1,6 @@
 # LIMS server certificate renewal
 
-The first step is to generate a certificate signing request (CSR) and corresponding key. The CSR must be sent to the www-drift group at UiO, via a Nettskjema given below, and the response time is typically a few days.
+The first step is to generate a certificate signing request (CSR) and corresponding key. The CSR must be sent to the www-drift group at UiO, via a Nettskjema given below, and the response time is typically a few days or quicker.
 
 After receiving the response, the cert must be installed in Clarity.
 
@@ -8,9 +8,10 @@ The server sandbox-lims.sequencing.uio.no is used as an example below. If operat
 
 ## CSR generation
 
-This is described here: https://www.uio.no/tjenester/it/sikkerhet/sertifikater/kokebok.html
+This is described here (UiO procedure changed and is now only in Norwegian.): https://www.uio.no/tjenester/it/sikkerhet/sertifikater/kokebok.html
 
-UiO procedure changed and is now only in Norwegian.
+
+**The following procedure is the old one, which still works. We're unable to use ECDSA certs, suggested by UiO, as of Clarity 6.3.1. The install script uses "openssl rsa" commands.**
 
 Login as root: `sudo -i`. Go into /root/ssl. 
 
